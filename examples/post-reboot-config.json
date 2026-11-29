@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "management": {
+    "periodic_inform": false,
+    "stun": false,
+    "acs_target": "loopback",
+    "backup_acs_targets": [
+      "empty",
+      "empty"
+    ],
+    "wan_enabled": false,
+    "wan_disconnected": true
+  },
+  "services": {
+    "telnet_lan": false,
+    "telnet_wan": false,
+    "ssh": false,
+    "ftp": false
+  },
+  "environments": {
+    "jvm_enabled": false,
+    "osgi_enabled": false
+  },
+  "bucpe": {
+    "available": true,
+    "targets": {
+      "platdomain1": "loopback",
+      "platdomain2": "loopback",
+      "reportpath1": "loopback",
+      "reportpath2": "loopback",
+      "speedserver1": "loopback",
+      "speedserver2": "loopback",
+      "tracerouteserver": "loopback",
+      "plattimeserver": "loopback"
+    }
+  }
+}

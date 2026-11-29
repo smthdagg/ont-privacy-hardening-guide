@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ont-privacy-guide"
+version = "0.1.0"
+description = "Local ONT privacy audit and a reproducible hardening guide"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+ont-privacy = "ont_privacy.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ont_privacy*"]

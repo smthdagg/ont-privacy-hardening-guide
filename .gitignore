@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+local/
+private/
+backups/
+*.dat
+*.bin
+*.tar
+*.tar.gz
+*.cookies
+*.log
+*.pcap
+*.pcapng
+.env
+.DS_Store
