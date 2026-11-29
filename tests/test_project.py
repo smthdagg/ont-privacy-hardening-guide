@@ -15,7 +15,7 @@ from ont_privacy.snapshot import sanitized, assess, MANAGEMENT, SERVICES, ENV1, 
 def fixture():
     root = ET.Element("Config", Name="ROOT")
     rows = [
-        ("WAN_CONNECTION_ATTR_TAB", {"aucWanName": "1_TR069_R_VID_EXAMPLE", "ucEnable": "1"}),
+        ("WAN_CONNECTION_ATTR_TAB", {"aucWanName": "1_TR069_R_VID_EXAMPLE", "ucEnable": "1", "ucServiceList": "1"}),
         ("WAN_CONNECTION_ATTR_TAB", {"aucWanName": "2_INTERNET_B_VID_EXAMPLE", "ucEnable": "1", "aucPppoePassword": "<REDACTED>"}),
         ("PON_BINDING_CONFIG", {"registration": "<REDACTED>"}),
         ("REMOTEMGT_TR069_ATTR_TAB", {"ucPeriodicInformEnable": "1", "ucStunEnable": "1", "aucAcsUrl": "http://acs.example.invalid/", "aucAcsUrl1": "", "aucAcsUrl2": ""}),

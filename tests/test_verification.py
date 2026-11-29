@@ -48,3 +48,12 @@ class VerificationTests(unittest.TestCase):
     def test_invalid_snapshot_schema_is_rejected(self):
         with self.assertRaises(ValueError):
             assess({"management": {}})
+
+
+class ServiceSelectorTests(unittest.TestCase):
+    def test_misleading_management_label_cannot_hide_mixed_service(self):
+        from test_project import fixture
+        from ont_privacy.planner import prepare, PlanError
+        data = fixture().replace(b'Name="ucServiceList" Value="1"', b'Name="ucServiceList" Value="3"')
+        with self.assertRaises(PlanError):
+            prepare(data, "1_TR069_R_VID_EXAMPLE")

@@ -23,6 +23,11 @@ def prepare(data, management_wan):
                 and any(v.get("Name") == "aucWanName" and v.get("Value") == management_wan for v in d.findall("Value"))]
     if len(wan_dirs) != 1:
         raise PlanError("Expected exactly one matching management connection")
+    wan_fields = {v.get("Name"): v.get("Value") for v in wan_dirs[0].findall("Value")}
+    # On the verified firmware, selector 1 is the dedicated TR069 service.
+    # Do not trust a user-editable connection label to prove isolation.
+    if wan_fields.get("ucServiceList") != "1":
+        raise PlanError("Unsupported or mixed service selector; confirm the dedicated management service")
     changes = []
 
     def patch(directory, values, required=True):
